@@ -8,7 +8,13 @@
 - **Console or player permission** — run a sign's commands with full console permissions, or with the clicking player's own permission level.
 - **Inline marker shorthand** — for a quick, short command with no setup, write `[cmd]` or `[pcmd]` as the first line of a sign and the command directly on the lines below — no `/sign` command needed at all.
 - **Clickable menus** — a sign can open a real chest-style GUI with named, lored buttons, each running its own command. Supports multiple pages with automatic Previous/Next navigation buttons.
+
+  ![Item Shop clickable menu example](menu-item-shop.png)
 - **Animated text** — signs can cycle through a looping sequence of text frames, with full `&`-color-code support (`&a`, `&l`, `&n`, etc. — colors, bold, italic, underline, strikethrough, obfuscated).
+
+  | | |
+  |---|---|
+  | ![Animated sign, magenta frame](animate-warp-hub-magenta.png) | ![Animated sign, cyan frame](animate-warp-hub-cyan.png) |
 - **Discord webhook notifications** — fire a message to a configured Discord webhook when a sign triggers, sent synchronously so it can't be cut off by a command that shuts the server down (e.g. a "reboot sign"). The webhook URL is never exposed to players or captured in exports — only a short name is.
 - **Templates** — save a sign's entire setup (commands + animation + menu + Discord) as a named, disk-persisted template, and stamp it onto any number of new signs.
 - **Undo** — every mutating action snapshots the sign's prior state first, so `/sign undo` can revert an accidental `clear` or `remove`, up to 20 steps back per player.

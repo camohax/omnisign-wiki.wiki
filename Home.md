@@ -8,6 +8,8 @@ It's a server-side [NeoForge](https://neoforged.net/) mod for Minecraft `1.21.1`
 
 > **Current version:** `1.4.0` — see the [Changelog](Changelog) for the full version history.
 
+![OmniSign menu and animated sign example](menu-item-shop.png)
+
 ### Pages
 
 - [Installation](Installation)

@@ -43,6 +43,12 @@ Example:
 /sign animate interval 20
 ```
 
+A "WARP HUB" sign cycling between two colors:
+
+| | |
+|---|---|
+| ![Animated sign, magenta frame](animate-warp-hub-magenta.png) | ![Animated sign, cyan frame](animate-warp-hub-cyan.png) |
+
 ## `/sign menu ...` — clickable menus
 
 | Command | Description |
@@ -62,6 +68,8 @@ Example:
 When a menu has more than one page, the last two slots of the bottom row automatically become live Previous/Next navigation buttons — avoid placing your own buttons there once you add a second page.
 
 The menu GUI is fully locked: nothing can be picked up, placed, or shift-clicked in or out of it — it's a pure button grid, not a real inventory.
+
+![Item Shop clickable menu example](menu-item-shop.png)
 
 ## `/sign discord ...` — Discord webhook notifications
 
