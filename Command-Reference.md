@@ -73,6 +73,21 @@ The menu GUI is fully locked: nothing can be picked up, placed, or shift-clicked
 
 ## `/sign discord ...` — Discord webhook notifications
 
+> **Setup requires editing the config file first — you cannot paste a webhook URL in-game.** `/sign discord add` only ever takes a short *name*, never the URL itself, so the secret URL can't leak into `/sign discord list`, exports, or templates.
+>
+> 1. Stop the server and open `config/omnisign-common.toml`.
+> 2. Add your webhook to the `discordWebhooks` list as `"name=url"`, e.g.:
+>    ```toml
+>    discordWebhooks = ["reboot=https://discord.com/api/webhooks/123456789/abcdefg"]
+>    ```
+> 3. Restart the server.
+> 4. In-game, reference it by name only — `reboot` in this example, never the URL:
+>    ```
+>    /sign discord add reboot Server is rebooting!
+>    ```
+>
+> If you try to `/sign discord add <the URL>` directly, it will look up that string as a name, fail to find a match, and silently never send.
+
 | Command | Description |
 |---|---|
 | `/sign discord add <webhook> <message>` | Attaches a notification. `webhook` is a name configured in `discordWebhooks` (see [Configuration](Configuration)), not a URL. |
