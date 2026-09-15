@@ -1,0 +1,53 @@
+# Changelog
+
+Versioning follows [Semantic Versioning](https://semver.org/): **MAJOR** for breaking command/config changes, **MINOR** for new backward-compatible features, **PATCH** for fixes with no new user-facing behavior.
+
+## 1.4.0 — 2026-09-14
+
+### Fixed
+- Sign chains used raw world coordinates (`@chain x y z`), which turned out to be too easy to mistype with zero feedback when wrong. Chain resolution failures are now logged instead of failing silently.
+
+### Added
+- Chain targets are now identified by a small permanent ID instead of coordinates: `/sign command id` shows a sign's ID, and `/sign command chain <id>` links to it.
+- `/sign wand`: a chain wand — right-click two hidden-command signs to link them without typing anything.
+- `/sign command list` now shows a sign's chain ID and describes chain entries as "chains to sign #N".
+
+## 1.3.0 — 2026-09-14
+
+### Added
+- Scheduled signs: `/sign command schedule <ticks>` / `off` fires a sign's hidden commands on its own timer.
+- Sign chains: a sign can trigger another sign's hidden commands, cascading up to 8 hops deep. Cycle-safe. Works from every trigger path.
+- `/sign command list` now shows a `every <n>t` tag for scheduled signs and highlights chain entries.
+
+### Changed
+- All command execution now routes through a single shared executor so chains behave identically regardless of what triggered them.
+
+## 1.2.0 — 2026-09-14
+
+### Added
+- Proximity-triggered signs: `/sign command proximity <radius>` fires automatically for any player who walks within range, once per approach.
+- `/sign command list` now shows a `proximity <radius>` tag.
+
+## 1.1.0 — 2026-09-14
+
+### Added
+- Redstone-triggered signs: `/sign command redstone on|off` fires automatically when powered, with no click needed.
+- `/sign command list` now shows a `redstone` tag.
+
+## 1.0.1 — 2026-09-14
+
+Initial release.
+
+### Added
+- Hidden commands attached to a sign, run on right-click, with no length limit and never shown to players.
+- Classic inline `[cmd]`/`[pcmd]` marker shorthand for quick commands with no setup.
+- Dry-run testing to preview a sign's behavior without a second account.
+- Clickable, paginated chest-style menus with named, lored, item-icon buttons.
+- Animated sign text with full `&`-color-code support.
+- Discord webhook notifications, sent synchronously.
+- Reusable templates capturing a sign's full setup.
+- Undo reverting up to 20 steps back per player.
+- Export/import to back up and restore every OmniSign sign's data.
+- Permission nodes (`omnisign.edit`, `omnisign.trigger`).
+- Automatic visual cues: hidden-command signs glow magenta, inline marker signs glow cyan.
+- Styled, color-coded chat feedback for every `/sign` command.
