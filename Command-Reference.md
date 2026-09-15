@@ -76,7 +76,7 @@ The menu GUI is fully locked: nothing can be picked up, placed, or shift-clicked
 > **Setup requires editing the config file first — you cannot paste a webhook URL in-game.** `/sign discord add` only ever takes a short *name*, never the URL itself, so the secret URL can't leak into `/sign discord list`, exports, or templates.
 >
 > 1. Stop the server and open `config/omnisign-common.toml`.
-> 2. Add your webhook to the `discordWebhooks` list as `"name=url"`, e.g.:
+> 2. Add your webhook to the `discordWebhooks` list as `"name=url"` — **the quotes around it are required TOML syntax, not optional**, or the config will fail to load:
 >    ```toml
 >    discordWebhooks = ["reboot=https://discord.com/api/webhooks/123456789/abcdefg"]
 >    ```
