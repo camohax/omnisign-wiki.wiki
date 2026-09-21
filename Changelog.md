@@ -2,6 +2,15 @@
 
 Versioning follows [Semantic Versioning](https://semver.org/): **MAJOR** for breaking command/config changes, **MINOR** for new backward-compatible features, **PATCH** for fixes with no new user-facing behavior.
 
+## 1.5.0 — 2026-09-20
+
+### Fixed
+- Clients without the mod no longer receive OmniSign data: sign data used to ride along in every chunk/sign packet, causing `unknown or non-serializable data attachment omnisign:...` log spam and extra packet weight.
+- "Hidden" commands are now genuinely hidden from client-side inspection.
+
+### Changed
+- Sign data is stored in a per-dimension world data file instead of on the sign block entities. Existing worlds migrate automatically the first time each chunk loads.
+
 ## 1.4.0 — 2026-09-14
 
 ### Fixed
