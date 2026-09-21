@@ -2,6 +2,21 @@
 
 Versioning follows [Semantic Versioning](https://semver.org/): **MAJOR** for breaking command/config changes, **MINOR** for new backward-compatible features, **PATCH** for fixes with no new user-facing behavior.
 
+## 1.6.0 — 2026-09-20
+
+### Added
+- Per-player cooldowns and use limits: `/sign command cooldown <seconds>`, `/sign command limit player|total <uses>` and `/sign command limit reset`. Usable-once and once-a-day signs, or "first N players" signs. Counters are persisted, and cleared when the sign is broken.
+- Command delays: `/sign command delay <ticks>` pauses the command list, so one sign can run a countdown or a timed sequence.
+- Command order: `/sign command order sequential|random|cycle` - run every command in order (default), one random command per trigger, or the next command per trigger round-robin.
+- Live placeholders in animated frames: `{online}`, `{max}`, `{time}`, `{date}`, `{daytime}` and `{day}` refresh automatically.
+- `/sign inspect` and an inspect wand (`/sign wand inspect`) showing everything a sign does: commands, triggers, limits, usage, animation, menu and Discord.
+- Trigger log: player-caused triggers (click, menu, proximity) are written to `config/omnisign/triggers.log` and shown by `/sign log [count]`. Controlled by the new `logTriggers` config option (default on).
+- `/sign command list` now marks signs with a non-default order or limits, and shows delays as "wait N ticks".
+
+### Changed
+- Refused clicks (cooldown, limit) have no side effects: Discord notifications and commands only fire once a click is allowed.
+- Animated signs now redraw whenever their rendered text changes, not only when the frame index does, which is what makes live placeholders work.
+
 ## 1.5.0 — 2026-09-20
 
 ### Fixed

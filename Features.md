@@ -21,6 +21,11 @@
 - **Export/import** — back up every OmniSign sign in the world to a file and restore it later (data only — the sign block itself must already exist at that position).
 - **Dry-run testing** — `/sign command test`, `/sign menu test`, and `/sign discord test` let an operator preview what a sign does without needing a second account to right-click it.
 - **Permission nodes** — hooks into NeoForge's PermissionAPI, so a server running a permissions plugin can grant trusted non-op players sign-editing rights without making them full operators.
+- **Per-player cooldowns and use limits** — make a sign usable once per player, once a day, or only for the first N players. Perfect for kit and reward signs that can't be spammed. Counters survive restarts.
+- **Delays and command order** — put a wait between commands (`/sign command delay 40`) for countdowns and sequences, or make a sign pick one command at random or cycle through them round-robin.
+- **Live sign text** — animated frames can show live values like `{online}`/`{max}` players, `{time}` and the in-game `{daytime}`, refreshing automatically.
+- **Inspect tools** — `/sign inspect` (or the inspect wand) shows everything a sign does at a glance: commands, triggers, limits, usage, animation, menu and Discord.
+- **Trigger log** — every player-caused trigger is recorded to `config/omnisign/triggers.log` and viewable in-game with `/sign log`.
 - **Visual cues** — signs auto-glow to show what kind they are at a glance: hidden-command signs turn magenta, inline `[cmd]`/`[pcmd]` marker signs turn cyan.
 
 See [Command Reference](Command-Reference) for the exact syntax of each.

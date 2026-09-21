@@ -6,7 +6,7 @@ OmniSign turns the humble sign into a full interaction system for your Minecraft
 
 It's a server-side [NeoForge](https://neoforged.net/) mod for Minecraft `1.21.1`. No client mod required — players just see a sign; everything else happens server-side.
 
-> **Current version:** `1.5.0` — see the [Changelog](Changelog) for the full version history.
+> **Current version:** `1.6.0` — see the [Changelog](Changelog) for the full version history.
 
 ![OmniSign menu and animated sign example](menu-item-shop.png)
 
